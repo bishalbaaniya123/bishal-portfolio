@@ -76,8 +76,12 @@ export function startFluid(canvas, still) {
   let last = 0;
 
   const resize = () => {
-    canvas.width = Math.max(2, Math.round(canvas.clientWidth * 0.4));
-    canvas.height = Math.max(2, Math.round(canvas.clientHeight * 0.4));
+    const width = Math.max(2, Math.round(canvas.clientWidth * 0.4));
+    const height = Math.max(2, Math.round(canvas.clientHeight * 0.4));
+    // Phones report a resize whenever the address bar hides, in the middle of a scroll.
+    if (canvas.width === width && canvas.height === height) return;
+    canvas.width = width;
+    canvas.height = height;
     gl.viewport(0, 0, canvas.width, canvas.height);
   };
   const paint = () => {

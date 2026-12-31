@@ -24,14 +24,20 @@ toggle.addEventListener('click', () => {
 /* Menu: the glass marker slides to the section in view. */
 const links = all('.links a');
 const lens = document.querySelector('.lens');
+const dock = document.querySelector('.dock');
 const sections = all('main > section');
 const owner = { how: 'platform', impact: 'platform', film: 'projects' };
 let current = '';
+let small = false;
 const moveLens = () => {
   const link = links.find((item) => item.hash === `#${current}`);
   links.forEach((item) => (item === link ? item.setAttribute('aria-current', 'true') : item.removeAttribute('aria-current')));
   lens.style.opacity = link ? 1 : 0;
+  dock.style.setProperty('--full', `${Math.min(lens.parentElement.offsetWidth + 10, innerWidth - 16)}px`);
+  dock.classList.toggle('small', small && Boolean(link));
   if (link) {
+    dock.style.setProperty('--small', `${link.offsetWidth + 10}px`);
+    dock.style.setProperty('--shift', `${-link.offsetLeft}px`);
     lens.style.width = `${link.offsetWidth}px`;
     lens.style.transform = `translateX(${link.offsetLeft}px)`;
   }
@@ -48,12 +54,49 @@ sections.forEach((section) => watcher.observe(section));
 addEventListener('resize', moveLens);
 document.fonts?.ready.then(moveLens);
 
-/* How it works: the picture follows the scroll. The page itself always scrolls normally. */
+/* On phones the menu shrinks while scrolling down and opens again while scrolling up. */
+let last = scrollY;
+let turn = scrollY;
+let way = 0;
+addEventListener('scroll', () => {
+  // The bounce past either end of the page does not count as scrolling.
+  const y = clamp(scrollY, 0, root.scrollHeight - innerHeight);
+  if (y === last) return;
+  if (Math.sign(y - last) !== way) {
+    way = Math.sign(y - last);
+    turn = last;
+  }
+  last = y;
+  if (Math.abs(y - turn) > 24 && small !== way > 0) {
+    small = way > 0;
+    moveLens();
+  }
+}, { passive: true });
+const openDock = () => {
+  small = false;
+  turn = last;
+  moveLens();
+};
+dock.addEventListener('click', (event) => {
+  if (!dock.classList.contains('small') || matchMedia('(min-width: 900px)').matches) return;
+  const link = event.target.closest('a');
+  if (!link || link.hasAttribute('aria-current')) event.preventDefault();
+  openDock();
+});
+dock.addEventListener('focusin', (event) => {
+  if (event.target.matches(':focus-visible')) openDock();
+});
+
+/* How it works: on wide screens the section is pinned and the picture follows the scroll.
+   On phones it is ordinary content, and each picture plays once as it comes into view. */
 const story = document.querySelector('.story');
 const steps = all('.step', story);
 const layers = all('.layer', story);
+const wide = matchMedia('(min-width: 900px)');
+const pinned = () => wide.matches && !still;
 let step = 0;
 const track = () => {
+  if (!pinned()) return;
   const length = story.offsetHeight - innerHeight;
   const next = clamp(Math.round(((scrollY - story.offsetTop) / length) * (steps.length - 1)), 0, steps.length - 1);
   if (next === step) return;
@@ -66,14 +109,30 @@ const track = () => {
   }
 };
 const stepTop = (i) => story.offsetTop + ((story.offsetHeight - innerHeight) * i) / (steps.length - 1);
+const seen = new IntersectionObserver((entries) => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    entry.target.classList.add('on');
+    seen.unobserve(entry.target);
+  }
+}, { threshold: 0.45 });
+const arrange = () => {
+  seen.disconnect();
+  steps.forEach((item) => { item.querySelector('button').disabled = !pinned(); });
+  if (pinned()) {
+    step = -1;
+    track();
+  } else if (!still) layers.forEach((layer) => seen.observe(layer));
+};
 if (!still) {
   addEventListener('scroll', track, { passive: true });
   addEventListener('resize', track);
-  track();
 }
+wide.addEventListener('change', arrange);
+arrange();
 steps.forEach((item, i) => {
   item.querySelector('button').addEventListener('click', () => {
-    if (!still) scrollTo({ top: stepTop(i), behavior: 'smooth' });
+    if (pinned()) scrollTo({ top: stepTop(i), behavior: 'smooth' });
   });
 });
 
@@ -107,7 +166,7 @@ const places = () => {
   const list = [];
   const end = root.scrollHeight - innerHeight;
   for (const section of sections) {
-    if (section === story && !still) {
+    if (section === story && pinned()) {
       steps.forEach((_, i) => list.push(stepTop(i)));
       continue;
     }
@@ -140,7 +199,7 @@ if (!still && matchMedia('(pointer: fine)').matches) {
   const spots = () => {
     const list = [];
     for (const section of sections) {
-      if (section === story) steps.forEach((_, i) => list.push([stepTop(i), stepTop(i)]));
+      if (section === story && pinned()) steps.forEach((_, i) => list.push([stepTop(i), stepTop(i)]));
       // A section taller than the window can be read freely between its two ends.
       else list.push([section.offsetTop, section.offsetTop + Math.max(0, section.offsetHeight - innerHeight)]);
     }
