@@ -1,63 +1,44 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Bishal Baaniya, software engineer</title>
+<title>Bishal Baaniya, frontend software engineer</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Bishal Baaniya is a frontend-focused software engineer at Ancestry. He leads a team of 5 building an AI platform that takes product experiments from idea to launch.">
 <link rel="canonical" href="https://bishalbaaniya.com/">
-<meta property="og:title" content="Bishal Baaniya, software engineer">
+<meta property="og:title" content="Bishal Baaniya, frontend software engineer">
 <meta property="og:description" content="Frontend-focused software engineer at Ancestry, leading an AI experimentation platform.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bishalbaaniya.com/">
 <meta property="og:image" content="https://bishalbaaniya.com/images/Bishal%20Baaniya.jpg">
-<meta name="theme-color" content="#f5f5f7">
-<script>
-  {
-    const root = document.documentElement;
-    root.classList.add('js');
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('still');
-    try { if (localStorage.getItem('theme') === 'dark') root.dataset.theme = 'dark'; } catch {}
-  }
-</script>
+<meta name="theme-color" content="#ffffff">
+<script>document.documentElement.classList.add('js');if(scrollY<10)document.documentElement.classList.add('at-top')</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/site.css">
 <script type="module" src="js/site.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<canvas id="fluid" aria-hidden="true"></canvas>
-
-<nav class="dock glass" aria-label="Main">
-  <a class="home" href="#top">Bishal Baaniya</a>
-  <div class="links">
-    <span class="lens" aria-hidden="true"></span>
-    <a href="#platform">Work</a>
-    <a href="#research">Research</a>
-    <a href="#projects">Projects</a>
-    <a href="#experience">Experience</a>
-    <a href="#contact">Contact</a>
+<header class="bar">
+  <div class="page">
+    <a class="name" href="#top">Bishal Baaniya</a>
+    <nav id="menu" aria-label="Main"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+    <a class="pill" href="Bishal_Baaniya_Resume.pdf" target="_blank" rel="noopener">Résumé<span class="hide"> (opens in a new tab)</span></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
   </div>
-</nav>
-<button id="theme" class="glass" type="button" aria-pressed="false" aria-label="Dark theme">
-  <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/></svg>
-  <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300l1.800 1.800M16.900 16.900l1.800 1.800M18.700 5.300l-1.800 1.800M7.100 16.900l-1.800 1.800"/></svg>
-</button>
+</header>
 
 <main id="main">
 
   <!-- Opening -->
-  <section class="scene hero" id="top">
-    <div class="wrap">
+  <section class="hero" id="top">
+    <canvas id="fluid" aria-hidden="true"></canvas>
+    <div class="page">
       <div class="me glass"><img src="images/Bishal%20Baaniya.jpg" width="512" height="512" alt="Portrait of Bishal Baaniya"></div>
       <h1>Bishal Baaniya</h1>
-      <p class="role">Frontend-focused software engineer at <span class="ancestry"><img class="on-light" src="images/ancestry.svg" width="747" height="134" alt="Ancestry"><img class="on-dark" src="images/ancestry-dark.svg" width="747" height="134" alt="Ancestry"></span></p>
-      <p class="say">I lead a team of 5 building an AI platform that takes product experiments from idea to launch.</p>
-      <p class="actions">
-        <a class="button" href="mailto:bishalbaaniya@gmail.com">Get in touch</a>
-        <a class="button quiet glass" href="https://www.linkedin.com/in/bishal-baaniya" target="_blank" rel="noopener">LinkedIn<span class="hide"> (opens in a new tab)</span></a>
-        <a class="button quiet glass" href="https://github.com/bishalbaaniya123" target="_blank" rel="noopener">GitHub<span class="hide"> (opens in a new tab)</span></a>
-      </p>
+      <p class="role">Frontend-focused software engineer at <img class="ancestry" src="images/ancestry.svg" width="747" height="134" alt="Ancestry"></p>
+      <p class="sum">I lead a team of 5 building an AI platform that takes product experiments from idea to launch.</p>
+      <p class="links"><a class="solid" href="mailto:bishalbaaniya@gmail.com">Get in touch</a><a class="glass" href="Bishal_Baaniya_Resume.pdf" target="_blank" rel="noopener">Résumé<span class="hide"> (opens in a new tab)</span></a><a class="glass" href="https://www.linkedin.com/in/bishal-baaniya" target="_blank" rel="noopener">LinkedIn<span class="hide"> (opens in a new tab)</span></a><a class="glass" href="https://github.com/bishalbaaniya123" target="_blank" rel="noopener">GitHub<span class="hide"> (opens in a new tab)</span></a></p>
       <div class="kit">
         <div class="shelf glass" role="group" aria-label="Skills and tools">
           <div class="set"><div class="tools"><button type="button" data-name="React" data-where="Ancestry, Dallo Tech, InfoTMT and several freelance projects" aria-label="React, used at Ancestry, Dallo Tech, InfoTMT and several freelance projects"><svg aria-hidden="true"><use href="images/tech.svg#react"/></svg></button><button type="button" data-name="Redux" data-where="Ancestry and Dallo Tech" aria-label="Redux, used at Ancestry and Dallo Tech"><svg aria-hidden="true"><use href="images/tech.svg#redux"/></svg></button><button type="button" data-name="TypeScript" data-where="Ancestry" aria-label="TypeScript, used at Ancestry"><svg aria-hidden="true"><use href="images/tech.svg#typescript"/></svg></button><button type="button" data-name="JavaScript" data-where="every job I’ve had, for more than 10 years" aria-label="JavaScript, used in every job I’ve had, for more than 10 years"><svg aria-hidden="true"><use href="images/tech.svg#javascript"/></svg></button><button type="button" data-name="Next.js" data-where="Dallo Tech" aria-label="Next.js, used at Dallo Tech"><svg aria-hidden="true"><use href="images/tech.svg#nextdotjs"/></svg></button><button type="button" data-name="Vue.js" data-where="Legalfit" aria-label="Vue.js, used at Legalfit"><svg aria-hidden="true"><use href="images/tech.svg#vuedotjs"/></svg></button><button type="button" data-name="Cypress" data-where="Ancestry" aria-label="Cypress, used at Ancestry"><svg aria-hidden="true"><use href="images/tech.svg#cypress"/></svg></button></div><p>Frontend</p></div>
@@ -70,230 +51,254 @@
     </div>
   </section>
 
-  <!-- AI platform: what it is and why -->
-  <section class="scene about" id="platform">
-    <div class="wrap">
-      <p class="where rise"><span class="ancestry"><img class="on-light" src="images/ancestry.svg" width="747" height="134" alt="Ancestry"><img class="on-dark" src="images/ancestry-dark.svg" width="747" height="134" alt="Ancestry"></span><span>Front-End Software Developer, 2023 to now</span></p>
-      <h2 class="rise">I lead the AI platform that helps Ancestry decide what to build next.</h2>
-      <p class="lead rise">Ancestry helps people discover their family history. To improve its website, teams run experiments: they show customers two versions of a page and keep the one that works better.</p>
-      <div class="three">
-        <article class="glass rise"><h3>Why I started it</h3><p>Teams had run about 1,500 experiments. The results, and what customers were telling us, were spread across many tools and documents, so past lessons were hard to use.</p></article>
-        <article class="glass rise"><h3>What it does</h3><p>It brings all of that together, suggests the next experiment, designs it, builds it, launches it and tracks the result.</p></article>
-        <article class="glass rise"><h3>What changed</h3><ul><li><b>~15</b> experiments launched so far</li><li><b>1%</b> more subscriber additions, from two of them combined</li><li><b>3%</b> fewer customer complaints overall</li><li><b>5</b> teams with product managers using it</li></ul></article>
-      </div>
-      <p class="actions rise"><button class="button" type="button" data-open="d-platform">Read what I did</button></p>
-    </div>
-  </section>
-
-  <!-- AI platform: how it works -->
-  <section class="story" id="how">
+  <!-- Selected work: a small wall of projects that grows to fill the screen, then moves into the main one -->
+  <section class="zoom" data-pin="zoom">
     <div class="stage">
-      <div class="wrap duo">
-        <div class="tell">
-          <h2>How the platform works</h2>
-          <ol class="steps">
-            <li class="step on"><button type="button"><b>Learn</b></button><div><p>It gathers about 1,500 past experiments, along with surveys, support calls, social media, performance data and internal documents.</p></div></li>
-            <li class="step"><button type="button"><b>Suggest</b></button><div><p>It uses that evidence to suggest what to try next: what worked before, and what customers are asking for now.</p></div></li>
-            <li class="step"><button type="button"><b>Design</b></button><div><p>Claude Design turns the idea into a mockup, so the team can see it before anyone writes code.</p></div></li>
-            <li class="step"><button type="button"><b>Build and launch</b></button><div><p>The platform builds the new version and starts the experiment automatically.</p></div></li>
-            <li class="step"><button type="button"><b>Measure</b></button><div><p>Statsig and New Relic track the result. If the new version works better, it gets rolled out.</p></div></li>
-          </ol>
-        </div>
-        <div class="viz" aria-hidden="true">
-          <div class="layer learn on">
-            <svg viewBox="0 0 500 440"><path d="M196 45C290 45 250 220 322 220M196 115C280 115 260 220 322 220M196 185C260 185 270 220 322 220M196 255C260 255 270 220 322 220M196 325C280 325 260 220 322 220M196 395C290 395 250 220 322 220"/></svg>
-            <b class="glass">Past experiments</b><b class="glass">Surveys</b><b class="glass">Support calls</b><b class="glass">Social media</b><b class="glass">Performance data</b><b class="glass">Internal documents</b>
-            <div class="hub glass"><strong>AI platform</strong><span>Everything in one place</span></div>
-          </div>
-          <div class="layer suggest">
-            <div class="note glass"></div><div class="note glass"></div>
-            <div class="note glass"><span>Suggested experiment</span><strong>A clearer first step for new customers</strong><span>Based on</span><p><i>Past experiments</i><i>Customer comments</i></p><em>Example</em></div>
-          </div>
-          <div class="layer design">
-            <div class="window glass"><span class="tag">Mockup</span><div class="art"></div><i></i><i></i><i></i><i class="cta"></i><div class="tiles"><s></s><s></s><s></s></div></div>
-          </div>
-          <div class="layer launch">
-            <div class="phone glass"><span>Current version</span><div class="art"></div><i></i><i></i></div>
-            <div class="phone glass"><span>New version</span><div class="art"></div><i></i><i class="cta"></i></div>
-            <div class="switch glass"><strong>Experiment is live</strong><u></u></div>
-          </div>
-          <div class="layer measure">
-            <div class="chart glass">
-              <svg viewBox="0 0 440 250"><path class="base" pathLength="1" d="M10 205C70 200 110 196 160 186S260 176 310 168S390 160 430 156"/><path class="win" pathLength="1" d="M10 205C70 198 110 188 160 160S250 118 300 92S380 52 430 34"/></svg>
-              <span class="l1">New version</span><span class="l2">Current version</span><em>Rolled out</em>
-            </div>
-          </div>
-        </div>
+      <h2>Selected work.</h2>
+      <div class="wall" aria-hidden="true"><div class="tiles"><div class="t" style=background:#1d2b53><img src="images/pandaresume.png" alt=""></div><div class="t" style=background:#eef3fb><ol><li>Activate your DNA kit</li><li>Start your family tree</li><li>Add your parents</li></ol></div><div class="t" style=background:#fff><img src="images/freshdirect.png" alt=""></div><div class="t" style=background:#0b1221><svg viewBox="0 0 400 240" class="net"></svg></div><div class="t main"><b>AI Experimentation Platform</b><span>Learn, suggest, design, launch, measure</span></div><div class="t photo"><img src="images/landchain.jpg" alt=""></div><div class="t" style=background:#050505><img class="tall" src="images/nayanLogo.png" alt=""></div><div class="t" style=background:#c649bf><img class="tall" src="images/caviar.png" alt=""></div><div class="t" style=background:#fff><img class="tall" src="images/nobilisai.png" alt=""></div></div></div>
+      <div class="say page">
+        <p>I build web products, and lead the AI platform Ancestry uses to run experiments.</p>
+        <p class="more">My work covers onboarding, experimentation and AI tools. Previously, I was co-founder and technical lead at Dallo Tech, and led the frontend team at Legalfit.</p>
       </div>
     </div>
   </section>
 
   <!-- Results -->
-  <section class="scene impact" id="impact">
-    <div class="wrap">
-      <h2 class="rise">More of my work at Ancestry.</h2>
-      <p class="lead rise">Choose any project to see the problem, what I did and what changed.</p>
-      <div class="bento">
-        <button class="glass big rise" type="button" data-open="d-growth"><em>Subscription experiments</em><b>200K+</b><span>gross subscriber additions my experiments contributed to, from 2023 to 2025</span></button>
-        <button class="glass wide rise" type="button" data-open="d-dna"><em>DNA customer onboarding</em><b class="words">From DNA kit to family tree</b><span>I own this flow and built its screens, routing and APIs</span></button>
-        <button class="glass rise" type="button" data-open="d-bff"><em>Backend-for-Frontend</em><b>15%</b><span>faster responses</span></button>
-        <button class="glass rise" type="button" data-open="d-ai"><em>AI tools for engineers</em><b>~30%</b><span>more sprint velocity</span></button>
-        <button class="glass wide rise" type="button" data-open="d-speed"><em>Speed, reliability and accessibility</em><b>20%</b><span>fewer CI/CD failures, and faster pages</span></button>
-        <button class="glass wide rise" type="button" data-open="d-people"><em>Design partnership and mentoring</em><b>12%</b><span>higher user satisfaction</span></button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Thesis -->
-  <section class="scene thesis" id="research">
-    <div class="wrap">
-      <p class="where rise"><span class="myaamia"><img class="on-light" src="images/myaamia.svg" alt="Myaamia Heritage logo"><img class="on-dark" src="images/myaamia-dark.svg" alt="Myaamia Heritage logo"></span><span>Master’s thesis, Miami University, 2023</span></p>
-      <h2 class="rise">Helping an endangered language be read again.</h2>
-      <p class="lead rise">Myaamia is a Native American language that its community is working to bring back. I built Myaamia Translator, an AI model that translates it into English.</p>
-      <div class="three">
-        <article class="glass rise"><h3>The problem</h3><p>Translating the recorded texts by hand could take up to a decade, and there were too few translated examples to train a model well.</p></article>
-        <article class="glass rise"><h3>What I did</h3><p>I created more training data with rule-based changes and back-translation, then trained a Transformer model on it.</p></article>
-        <article class="glass rise"><h3>What came of it</h3><p>I tested the model on a Myaamia book and published the work as my thesis, which anyone can read.</p></article>
-      </div>
-      <p class="actions rise"><a class="button" href="http://rave.ohiolink.edu/etdc/view?acc_num=miami1680776041086014" target="_blank" rel="noopener">Read the thesis<span class="hide"> (opens in a new tab)</span></a><span>PyTorch, TensorFlow, Hugging Face, SageMaker</span></p>
-    </div>
-  </section>
-
-  <!-- Projects -->
-  <section class="scene projects" id="projects">
-    <div class="wrap">
-      <h2 class="rise">Things I’ve built.</h2>
-      <div class="gallery rise">
-        <article class="panel on">
-          <img class="photo" src="images/landchain.jpg" loading="lazy" alt="Bishal and three teammates beside the LandChain poster at the Smart Urban Technology Challenge">
-          <h3><button type="button" aria-expanded="true" aria-controls="p0">LandChain</button></h3>
-          <div class="info glass" id="p0"><div><p class="who">Frontend engineer, 2018</p><p class="name" aria-hidden="true">LandChain</p><p>A blockchain platform for registering, buying and selling land. A sale moves from the buyer’s request, through document checks, to a permanent record.</p><p>I built the frontend with my team at Dallo Tech. It was named a top 10 project at the national Smart Urban Technology Challenge.</p></div><div class="end"><ul><li>React</li><li>Blockchain</li></ul><a class="button" href="https://github.com/bishalbaaniya123/landchain" target="_blank" rel="noopener">View the code<span class="hide"> (opens in a new tab)</span></a></div></div>
+  <section class="results" data-pin="results">
+    <div class="stage page">
+      <h2>Key results.</h2>
+      <div class="cards">
+        <article class="card is-active" style="--n:0">
+          <div><h3>15% faster response times.</h3><p>Designed and built a Node.js Backend-for-Frontend at Ancestry. It calls microservices in parallel and returns one combined response.</p></div>
+          <div class="race"><div style="--time:2.8s;--share:1"><span>Before</span><b>100%</b><i></i></div><div class="good" style="--time:2.38s;--share:.85"><span>After</span><b>85%</b><i></i></div><small>Relative response time, slowed down for display.</small></div>
         </article>
-        <article class="panel" style="background:#1d2b53">
-          <img class="mark" src="images/pandaresume.png" loading="lazy" alt="PandaResume logo">
-          <h3><button type="button" aria-expanded="false" aria-controls="p1">PandaResume</button></h3>
-          <div class="info glass" id="p1"><div><p class="who">Project lead, 2020</p><p class="name" aria-hidden="true">PandaResume</p><p>Turned a resume into a personal website, and took care of the hosting too.</p><p>I spearheaded the content, design and frontend at Dallo Tech, and led a frontend team of 3.</p></div><div class="end"><ul><li>React</li></ul><a class="button" href="https://pandaresume.com" target="_blank" rel="noopener">Visit PandaResume<span class="hide"> (opens in a new tab)</span></a></div></div>
+        <article class="card" style="--n:1">
+          <div><h3>Higher bill-through rate, two years in a row.</h3><p>Ran A/B tests that helped raise the rate, a key measure of paid subscriptions. My experiments contributed to 200K+ gross subscriber additions from 2023 to 2025.</p></div>
+          <div class="pair"><div><div class="col"><b>+2.4%</b><i style="--h:.857"></i></div><span>2024</span></div><div><div class="col"><b>+2.8%</b><i style="--h:1"></i></div><span>2025</span></div></div>
         </article>
-        <article class="panel" style="background:#050505">
-          <img class="mark tall" src="images/nayanLogo.png" loading="lazy" alt="Nayan Astro logo">
-          <h3><button type="button" aria-expanded="false" aria-controls="p2">Nayan Astro</button></h3>
-          <div class="info glass" id="p2"><div><p class="who">Frontend engineer</p><p class="name" aria-hidden="true">Nayan Astro</p><p>An iOS and Android app that connects people with astrologers.</p><p>I built the interfaces for translators and astrologers, plus an admin panel for managing users and questions, with data charts.</p></div><div class="end"><ul><li>React</li><li>Data visualization</li></ul></div></div>
+        <article class="card" style="--n:2">
+          <div><h3>About 30% higher sprint velocity.</h3><p>Led the team’s adoption of Claude and Kiro, and built custom automations for our workflow.</p></div>
+          <svg class="dial" viewBox="0 0 220 220" role="img" aria-label="About 30% more sprint velocity"><path d="M110.0 14.0L110.0 2.0"/><path d="M120.0 14.5L120.9 6.6"/><path d="M130.0 16.1L131.6 8.3"/><path d="M139.7 18.7L142.1 11.1"/><path d="M149.0 22.3L152.3 15.0"/><path d="M158.0 26.9L164.0 16.5"/><path d="M166.4 32.3L171.1 25.9"/><path d="M174.2 38.7L179.6 32.7"/><path d="M181.3 45.8L187.3 40.4"/><path d="M187.7 53.6L194.1 48.9"/><path d="M193.1 62.0L203.5 56.0"/><path d="M197.7 71.0L205.0 67.7"/><path d="M201.3 80.3L208.9 77.9"/><path d="M203.9 90.0L211.7 88.4"/><path d="M205.5 100.0L213.4 99.1"/><path d="M206.0 110.0L218.0 110.0"/><path d="M205.5 120.0L213.4 120.9"/><path d="M203.9 130.0L211.7 131.6"/><path d="M201.3 139.7L208.9 142.1"/><path d="M197.7 149.0L205.0 152.3"/><path d="M193.1 158.0L203.5 164.0"/><path d="M187.7 166.4L194.1 171.1"/><path d="M181.3 174.2L187.3 179.6"/><path d="M174.2 181.3L179.6 187.3"/><path d="M166.4 187.7L171.1 194.1"/><path d="M158.0 193.1L164.0 203.5"/><path d="M149.0 197.7L152.3 205.0"/><path d="M139.7 201.3L142.1 208.9"/><path d="M130.0 203.9L131.6 211.7"/><path d="M120.0 205.5L120.9 213.4"/><path d="M110.0 206.0L110.0 218.0"/><path d="M100.0 205.5L99.1 213.4"/><path d="M90.0 203.9L88.4 211.7"/><path d="M80.3 201.3L77.9 208.9"/><path d="M71.0 197.7L67.7 205.0"/><path d="M62.0 193.1L56.0 203.5"/><path d="M53.6 187.7L48.9 194.1"/><path d="M45.8 181.3L40.4 187.3"/><path d="M38.7 174.2L32.7 179.6"/><path d="M32.3 166.4L25.9 171.1"/><path d="M26.9 158.0L16.5 164.0"/><path d="M22.3 149.0L15.0 152.3"/><path d="M18.7 139.7L11.1 142.1"/><path d="M16.1 130.0L8.3 131.6"/><path d="M14.5 120.0L6.6 120.9"/><path d="M14.0 110.0L2.0 110.0"/><path d="M14.5 100.0L6.6 99.1"/><path d="M16.1 90.0L8.3 88.4"/><path d="M18.7 80.3L11.1 77.9"/><path d="M22.3 71.0L15.0 67.7"/><path d="M26.9 62.0L16.5 56.0"/><path d="M32.3 53.6L25.9 48.9"/><path d="M38.7 45.8L32.7 40.4"/><path d="M45.8 38.7L40.4 32.7"/><path d="M53.6 32.3L48.9 25.9"/><path d="M62.0 26.9L56.0 16.5"/><path d="M71.0 22.3L67.7 15.0"/><path d="M80.3 18.7L77.9 11.1"/><path d="M90.0 16.1L88.4 8.3"/><path d="M100.0 14.5L99.1 6.6"/><circle class="track" cx="110" cy="110" r="78"/><circle class="arc" cx="110" cy="110" r="78" pathLength="100" transform="rotate(-90 110 110)"/><text x="110" y="106">~30%</text><text class="unit" x="110" y="137">velocity</text></svg>
         </article>
-        <article class="panel lit" style="background:#ffffff">
-          <img class="mark tall" src="images/nobilisai.png" loading="lazy" alt="NobilisAI logo">
-          <h3><button type="button" aria-expanded="false" aria-controls="p3">NobilisAI</button></h3>
-          <div class="info glass" id="p3"><div><p class="who">Designer and frontend engineer</p><p class="name" aria-hidden="true">NobilisAI</p><p>An AI resume parser that helps companies hire more easily.</p><p>I designed the product and built its frontend.</p></div><div class="end"><ul><li>React</li><li>Product design</li></ul></div></div>
+        <article class="card" style="--n:3">
+          <div><h3>20% fewer CI/CD failures.</h3><p>Strengthened the release pipelines in Jenkins and Harness.</p></div>
+          <div class="runs"><ol aria-hidden="true"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.500l5 5L19.500 7"/></svg></li></ol><small>One in five failures prevented.</small></div>
         </article>
-        <article class="panel lit" style="background:#ffffff">
-          <img class="mark" src="images/freshdirect.png" loading="lazy" alt="FreshDirect logo">
-          <h3><button type="button" aria-expanded="false" aria-controls="p4">FreshDirect</button></h3>
-          <div class="info glass" id="p4"><div><p class="who">Engineer</p><p class="name" aria-hidden="true">FreshDirect</p><p>An online grocery service in the US.</p><p>I worked on the system that tracks delivery drivers on a map.</p></div><div class="end"><ul><li>Mapbox</li></ul><a class="button" href="https://www.freshdirect.com/" target="_blank" rel="noopener">Visit FreshDirect<span class="hide"> (opens in a new tab)</span></a></div></div>
-        </article>
-        <article class="panel" style="background:#c649bf">
-          <img class="mark tall" src="images/caviar.png" loading="lazy" alt="Caviar Millionaires logo">
-          <h3><button type="button" aria-expanded="false" aria-controls="p5">Caviar Millionaires</button></h3>
-          <div class="info glass" id="p5"><div><p class="who">Backend engineer</p><p class="name" aria-hidden="true">Caviar Millionaires</p><p>A dating app for iOS.</p><p>I built the backend and its database.</p></div><div class="end"><ul><li>Node.js</li><li>Express.js</li><li>MongoDB</li></ul><a class="button" href="https://apps.apple.com/us/app/caviar-millionaires/id1324911539" target="_blank" rel="noopener">View on the App Store<span class="hide"> (opens in a new tab)</span></a></div></div>
-        </article>
-        <article class="panel lit" style="background:#ffffff">
-          <img class="mark" src="images/myaamia.svg" loading="lazy" alt="Myaamia Heritage logo">
-          <h3><button type="button" aria-expanded="false" aria-controls="p6">Languages Archive</button></h3>
-          <div class="info glass" id="p6"><div><p class="who">Web and iOS contributor</p><p class="name" aria-hidden="true">Languages Archive</p><p>The Indigenous Languages Digital Archive helps communities work with their languages. It supports 22 of them.</p><p>I contributed to the web and iOS apps at the Myaamia Center.</p></div><div class="end"><ul><li>Laravel</li><li>JavaScript</li><li>Swift</li></ul><a class="button" href="https://miamioh.edu/centers-institutes/myaamia-center/" target="_blank" rel="noopener">About the Myaamia Center<span class="hide"> (opens in a new tab)</span></a></div></div>
+        <article class="card" style="--n:4">
+          <div><h3>Website update time cut by more than half.</h3><p>Built an inline editor at Legalfit that let customers change their own websites.</p></div>
+          <div class="race"><div style="--time:4s;--share:1"><span>Before</span><b>100%</b><i></i></div><div class="good" style="--time:1.95s;--share:.49"><span>After</span><b>&lt;50%</b><i></i></div><small>Relative time to update a website.</small></div>
         </article>
       </div>
-    </div>
-  </section>
-
-  <!-- Video -->
-  <section class="scene film" id="film">
-    <div class="wrap">
-      <h2 class="rise">From Nepal to a US team.</h2>
-      <p class="lead rise">Turing made a video about how I found a remote job with a US company. <a href="https://www.turing.com/review/fullstack-developer-bishal" target="_blank" rel="noopener">Read the story<span class="hide"> (opens in a new tab)</span></a></p>
-      <div class="screen"><a href="https://www.youtube.com/watch?v=lZvKxoyzN78" data-video="lZvKxoyzN78" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/lZvKxoyzN78/maxresdefault.jpg" width="1280" height="720" loading="lazy" alt=""><span class="hide">Play the video: how Bishal from Nepal found a remote developer job in the US</span></a></div>
+      <ol class="names" data-names><li class=is-on>Performance</li><li>Growth</li><li>AI tools</li><li>Releases</li><li>Editing</li></ol>
     </div>
   </section>
 
   <!-- Experience -->
-  <section class="scene experience" id="experience">
-    <div class="wrap">
-      <h2 class="rise">Ten years of building.</h2>
-      <div class="jobs glass rise">
-        <details name="job" open><summary><b>Ancestry</b><span>Front-End Software Developer</span><time>2023 to now</time></summary><div><ul><li>Work remotely on the growth team, across onboarding, experiments and the AI platform.</li><li>Promoted from Associate in September 2024.</li><li>Started as an intern in Lehi, Utah, in summer 2022, and won the Best Design Award in a company-wide hackathon.</li></ul></div></details>
-        <details name="job"><summary><b>Myaamia Center, Miami University</b><span>Software Developer (Graduate Assistant)</span><time>2021 to 2023</time></summary><div><ul><li>Led development and architecture of the Ethnobotanical Database used by researchers.</li><li>Contributed to the web and iOS apps for the Indigenous Languages Digital Archive.</li><li>Researched machine translation, which became my thesis.</li></ul><p>Laravel, JavaScript, Swift, Docker, MySQL</p></div></details>
-        <details name="job"><summary><b>Legalfit, via Turing</b><span>Full Stack Software Developer</span><time>2020 to 2021</time></summary><div><ul><li>Led a frontend team of 5, worked with 4 departments, and recruited and mentored more than 15 developers.</li><li>Built an inline editor that let customers change their own websites. It cut update time by more than half.</li><li>Built a one-click accessibility tool, and an AI-based analytics system using test-driven development.</li></ul><p>Vue.js, Django, Python, GraphQL</p></div></details>
-        <details name="job"><summary><b>Dallo Tech</b><span>Co-Founder and Full Stack Engineer</span><time>2018 to 2020</time></summary><div><ul><li>Co-founded a software company in Lalitpur, Nepal, and served as its technical lead.</li><li>Led delivery of more than 12 client projects, from estimates and negotiation to launch.</li></ul><p>React, Redux, Next.js, Node.js, Django, Docker, AWS, Linode</p></div></details>
-        <details name="job"><summary><b>InfoTMT</b><span>Software Engineer</span><time>2018 to 2019</time></summary><div><ul><li>Added payments, Docker and AWS to several React and iOS projects.</li><li>Coordinated the team in Nepal with the team in the US.</li></ul><p>React, React Native, Node.js, Django</p></div></details>
-        <details name="job"><summary><b>Upwork</b><span>Freelance full stack developer</span><time>2015 to 2018</time></summary><div><ul><li>Completed 66 projects while studying for my bachelor’s degree: websites, web apps, mobile apps and automation.</li></ul><p>Python, Django, React, Vue.js, Node.js</p></div></details>
+  <section class="work page" id="work">
+    <h2>Experience.</h2>
+    <article class="job">
+        <header><h3>Ancestry</h3><p class="role">Front-End Software Developer</p><p class="meta">2023 – Present<br>Remote, US</p></header>
+        <div><p class="lead">Growth team: onboarding, experimentation and the AI platform.</p>
+          <ul><li class="row rise"><strong>Team of 5</strong><span>Started the AI experimentation platform and lead it end to end.</span></li><li class="row rise"><strong>200K+ additions</strong><span>Gross subscriber additions my experiments contributed to, from 2023 to 2025.</span></li><li class="row rise"><strong>DNA onboarding</strong><span>Own the flow. Built its screens, personalized routing and APIs.</span></li><li class="row rise"><strong>+12% satisfaction</strong><span>Improved the interface with product managers and UX designers, which raised user satisfaction.</span></li><li class="row rise"><strong>5%+ faster pages</strong><span>Cut page load times across critical user journeys.</span></li><li class="row rise"><strong>Accessibility</strong><span>Led the work to bring the platform to WCAG standards.</span></li><li class="row rise"><strong>Promoted</strong><span>From Associate in September 2024. Interned in Lehi, Utah, in summer 2022 and won the Best Design Award in a company-wide hackathon.</span></li></ul>
+          <p class="tech">React, Redux, TypeScript, Node.js, Cypress, Statsig, Adobe Target, Jenkins, Harness, New Relic, Claude</p></div>
+      </article>
+    <article class="job">
+        <header><h3>Myaamia Center</h3><p class="role">Software Developer (Graduate Assistant)</p><p class="meta">2021 – 2023<br>Miami University, Oxford, OH</p></header>
+        <div><p class="lead">Research software for language and plant studies.</p>
+          <ul><li class="row rise"><strong>Plant database</strong><span>Led development and architecture of the Ethnobotanical Database used by researchers.</span></li><li class="row rise"><strong>22 languages</strong><span>Supported by the Indigenous Languages Digital Archive. Contributed to its web and iOS apps.</span></li><li class="row rise"><strong>Translation</strong><span>Researched machine translation for Myaamia, which became my thesis.</span></li></ul>
+          <p class="tech">Laravel, JavaScript, Swift, Docker, MySQL</p></div>
+      </article>
+    <article class="job">
+        <header><h3>Legalfit</h3><p class="role">Full Stack Software Developer</p><p class="meta">2020 – 2021<br>Remote, through Turing</p></header>
+        <div><p class="lead">Frontend of a platform that customers use to run their websites.</p>
+          <ul><li class="row rise"><strong>Team of 5</strong><span>Led the frontend team and worked with 4 departments.</span></li><li class="row rise"><strong>15+ developers</strong><span>Recruited and mentored.</span></li><li class="row rise"><strong>One-click access</strong><span>Built an accessibility tool that customers turn on with one click.</span></li><li class="row rise"><strong>AI analytics</strong><span>Built an AI-based analytics system using test-driven development.</span></li></ul>
+          <p class="tech">Vue.js, Django, Python, GraphQL</p></div>
+      </article>
+    <article class="job">
+        <header><h3>Dallo Tech</h3><p class="role">Co-Founder and Full Stack Engineer</p><p class="meta">2018 – 2020<br>Lalitpur, Nepal</p></header>
+        <div><p class="lead">Co-founded a software company and served as its technical lead.</p>
+          <ul><li class="row rise"><strong>12+ projects</strong><span>Led client delivery, from estimates and negotiation to launch.</span></li><li class="row rise"><strong>Top 10</strong><span>LandChain was named a top 10 project at the national Smart Urban Technology Challenge.</span></li></ul>
+          <p class="tech">React, Redux, Next.js, Node.js, Django, Docker, AWS, Linode</p></div>
+      </article>
+    <article class="job">
+        <header><h3>Earlier work</h3><p class="role">InfoTMT and Upwork</p><p class="meta">2015 – 2019<br>Nepal</p></header>
+        <div><p class="lead">Freelance and contract work.</p>
+          <ul><li class="row rise"><strong>66 projects</strong><span>Completed on Upwork: websites, web apps, mobile apps and automation.</span></li><li class="row rise"><strong>Payments</strong><span>Added payments, Docker and AWS to several React and iOS projects at InfoTMT, and coordinated the teams in Nepal and the US.</span></li></ul>
+          <p class="tech">React, React Native, Vue.js, Node.js, Python, Django</p></div>
+      </article>
+  </section>
+
+  <!-- AI platform -->
+  <section class="platform" id="projects">
+    <div class="title page"><h2 class="big">AI Experimentation Platform</h2><p>An internal Ancestry platform that suggests, builds, launches and tracks product experiments. I started it and lead the team of 5.</p></div>
+    <div class="track" data-pin="platform">
+      <div class="stage">
+        <div class="screen" role="img" aria-label="Five illustrations of the platform: it learns from past work, suggests an experiment, designs it, launches it and measures the result">
+          <div class="shot learn" style="--n:0"><span class="tab">Learn</span><span class="eg">Illustration</span>
+            <svg viewBox="0 0 1000 625" preserveAspectRatio="none"><path d="M250 156C380 156 380 325 500 325"/><path class="flow" pathLength="1" style="animation-delay:0.00s" d="M250 156C380 156 380 325 500 325"/><path d="M200 325H500"/><path class="flow" pathLength="1" style="animation-delay:-0.47s" d="M200 325H500"/><path d="M250 494C380 494 380 325 500 325"/><path class="flow" pathLength="1" style="animation-delay:-0.94s" d="M250 494C380 494 380 325 500 325"/><path d="M760 156C630 156 630 325 500 325"/><path class="flow" pathLength="1" style="animation-delay:-1.41s" d="M760 156C630 156 630 325 500 325"/><path d="M770 325H500"/><path class="flow" pathLength="1" style="animation-delay:-1.88s" d="M770 325H500"/><path d="M730 494C620 494 620 325 500 325"/><path class="flow" pathLength="1" style="animation-delay:-2.35s" d="M730 494C620 494 620 325 500 325"/></svg>
+            <ul><li style="--x:17%;--y:25%;--mx:30%;--my:17%">Past experiments</li><li style="--x:13.5%;--y:52%;--mx:78%;--my:25%">Surveys</li><li style="--x:18%;--y:79%;--mx:24%;--my:31%">Support calls</li><li style="--x:83%;--y:25%;--mx:74%;--my:70%">Social media</li><li style="--x:85%;--y:52%;--mx:32%;--my:77%">Performance data</li><li style="--x:81%;--y:79%;--mx:60%;--my:85%">Internal documents</li></ul>
+            <div class="hub"><b>AI platform</b><span>Everything in one place</span></div></div>
+          <div class="shot suggest" style="--n:1"><span class="tab">Suggest</span><span class="eg">Illustration</span>
+            <div class="sheet a"><div class="bars"><i style="--w:60%"></i><i></i><i style="--w:86%"></i><i style="--w:92%"></i><i style="--w:44%"></i></div></div>
+            <div class="sheet b"><div class="bars"><i style="--w:48%"></i><i style="--w:94%"></i><i></i><i style="--w:70%"></i><i style="--w:82%"></i></div></div>
+            <div class="sheet c"><em>Suggested experiment</em><b>A clearer first step for new customers</b><p>Supported by past results and recent customer feedback.</p><ul><li>Past experiments</li><li>Customer comments</li></ul><u>Design it</u></div></div>
+          <div class="shot design" style="--n:2"><span class="tab">Design</span><span class="eg">Illustration</span>
+            <div class="board m"><div class="art"></div><div class="txt"><b>Add your first relative</b><i></i><i style="--w:72%"></i><u>Begin</u></div></div>
+            <div class="board p"><div class="art"></div><div class="txt"><b>Add your first relative</b><i></i><i style="--w:80%"></i><i style="--w:60%"></i><u>Begin</u></div></div>
+            <span class="sel"></span><span class="cap">Claude Design turns the idea into a mockup, before anyone writes code.</span></div>
+          <div class="shot launch" style="--n:3"><span class="tab">Launch</span><span class="eg">Illustration</span>
+            <div class="board old"><div class="art"></div><div class="txt"><b>Welcome</b><i></i><i style="--w:88%"></i><i style="--w:64%"></i><u>Continue</u></div></div>
+            <div class="board new"><div class="art"></div><div class="txt"><b>Add your first relative</b><i></i><i style="--w:70%"></i><u>Begin</u></div></div>
+            <span class="cap c1">Current version</span><span class="cap c2">New version</span>
+            <div class="on">Experiment is live<small>Customers see one or the other</small></div></div>
+          <div class="shot measure" style="--n:4"><span class="tab">Measure</span><span class="eg">Illustration</span>
+            <svg viewBox="0 0 1000 420" preserveAspectRatio="none"><defs><linearGradient id="glow" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path class="grid" d="M0 420H1000M0 315H1000M0 210H1000M0 105H1000"/><path class="area" d="M0 360C160 350 230 330 340 280S520 210 640 150 850 70 1000 30V420H0z"/><path class="was" d="M0 362C170 356 260 340 380 318S620 270 740 262 900 232 1000 222"/><path class="now" d="M0 360C160 350 230 330 340 280S520 210 640 150 850 70 1000 30"/></svg><span class="l1">New version</span><span class="l2">Current version</span>
+            <span class="done">Result: roll out</span></div>
+        </div>
+        <ol class="names" data-names><li class=is-on>Learn</li><li>Suggest</li><li>Design</li><li>Launch</li><li>Measure</li></ol>
+      </div>
+    </div>
+    <div class="page">
+      <p class="lead rise">Past results and customer feedback were spread across many tools and documents. The platform combines them and manages each experiment from idea to rollout.</p>
+      <dl class="stats"><div class="rise"><dt>~1,500</dt><dd>past experiments it learns from, alongside surveys, support calls and social media</dd></div><div class="rise"><dt>~15</dt><dd>experiments launched through it so far, used by product managers on 5 teams</dd></div><div class="rise"><dt>+1%</dt><dd>gross subscriber additions, from two of those experiments combined</dd></div><div class="rise"><dt>−3%</dt><dd>customer complaints overall</dd></div></dl>
+      <p class="tech">Claude, Claude Design, Statsig, New Relic</p>
+    </div>
+  </section>
+
+  <!-- Thesis, then ten years -->
+  <section class="thesis night" id="research">
+    <div class="title page"><h2 class="big">Myaamia Translator</h2><p>Neural machine translation for Myaamia, an endangered Native American language.</p></div>
+    <div class="track" data-pin="thesis">
+      <div class="stage">
+        <div class="panel" data-step="0" aria-hidden="true"><svg viewBox="0 0 800 500"></svg></div>
+        <ol class="steps">
+          <li class="is-on"><h4>Limited data</h4><p>Manual translation of the recorded texts could take up to a decade, and there were too few translated examples to train a model.</p></li>
+          <li><h4>Data augmentation</h4><p>Created more training data with rule-based changes and back-translation.</p></li>
+          <li><h4>Model training</h4><p>Trained a Transformer on the larger set, and tested it on a Myaamia book.</p></li>
+        </ol>
+      </div>
+    </div>
+    <div class="after page">
+      <p class="actions"><a class="btn main" href="http://rave.ohiolink.edu/etdc/view?acc_num=miami1680776041086014" target="_blank" rel="noopener">Read the thesis<span class="hide"> (opens in a new tab)</span></a></p>
+      <p class="tech">Master’s thesis, Miami University, 2023. PyTorch, TensorFlow, Hugging Face, SageMaker</p>
+    </div>
+  </section>
+
+  <!-- Career timeline -->
+  <section class="career" id="timeline">
+    <div class="track" data-pin="career">
+      <div class="stage page">
+        <h2>Career timeline.</h2>
+        <ol class="rail" aria-label="Choose a period"><li><button type="button" class=is-on><span class="brand"><img src="images/logos/upwork.svg" alt="Upwork"></span><i></i><time>2015 – 2018</time></button></li><li><button type="button"><span class="brand"><span class="word">InfoTMT</span></span><i></i><time>2018 – 2019</time></button></li><li><button type="button"><span class="brand"><img src="images/logos/dallotech.svg" alt="Dallo Tech"></span><i></i><time>2018 – 2020</time></button></li><li><button type="button"><span class="brand"><img src="images/logos/legalfit.png" alt="Legalfit"></span><i></i><time>2020 – 2021</time></button></li><li><button type="button"><span class="brand"><img src="images/logos/miami.svg" alt="Miami University"></span><i></i><time>2021 – 2023</time></button></li><li><button type="button"><span class="brand"><img src="images/ancestry.svg" alt="Ancestry"></span><i></i><time>2023 – Present</time></button></li></ol>
+        <div class="stops"><article class="stop is-on"><div class="side"><div class="logos"><img src="images/logos/upwork.svg" alt="Upwork"></div><p class="years">2015 – 2018</p></div><div><h3>Full Stack Software Developer</h3><p class="place">Upwork, part-time</p><ul><li>Completed 66 web and mobile projects for clients.</li><li>Built websites, web apps, mobile apps and automation scripts.</li><li>Worked alongside a bachelor’s degree in computer engineering.</li></ul></div></article><article class="stop"><div class="side"><div class="logos"><span class="word">InfoTMT</span></div><p class="years">2018 – 2019</p></div><div><h3>Software Engineer</h3><p class="place">InfoTMT, Kathmandu, Nepal</p><ul><li>Added payments, Docker and AWS to several React and iOS projects.</li><li>Coordinated the engineering teams in Nepal and the US.</li></ul></div></article><article class="stop"><div class="side"><div class="logos"><img src="images/logos/dallotech.svg" alt="Dallo Tech"></div><p class="years">2018 – 2020</p></div><div><h3>Co-Founder and Full Stack Engineer</h3><p class="place">Dallo Tech, Lalitpur, Nepal</p><ul><li>Co-founded the company and served as its technical lead.</li><li>Led delivery of more than 12 client projects, from estimates to launch.</li><li>Built the frontend of LandChain, a top 10 project at the national Smart Urban Technology Challenge.</li></ul></div></article><article class="stop"><div class="side"><div class="logos"><img src="images/logos/legalfit.png" alt="Legalfit"></div><p class="years">2020 – 2021</p></div><div><h3>Full Stack Software Developer</h3><p class="place">Legalfit, remote, through Turing</p><ul><li>Led a frontend team of 5 and worked with 4 departments.</li><li>Built an inline website editor that cut update time by more than half.</li><li>Recruited and mentored more than 15 developers.</li></ul></div></article><article class="stop"><div class="side"><div class="logos"><img src="images/logos/miami.svg" alt="Miami University"><img src="images/myaamia.svg" alt="Myaamia Heritage logo"></div><p class="years">2021 – 2023</p></div><div><h3>Software Developer (Graduate Assistant)</h3><p class="place">Myaamia Center, Miami University, Oxford, Ohio</p><ul><li>Led development and architecture of the Ethnobotanical Database.</li><li>Contributed to the web and iOS apps of the Indigenous Languages Digital Archive.</li><li>Completed a master’s degree in computer science with a 4.0 GPA.</li></ul></div></article><article class="stop"><div class="side"><div class="logos"><img src="images/ancestry.svg" alt="Ancestry"></div><p class="years">2023 – Present</p></div><div><h3>Front-End Software Developer</h3><p class="place">Ancestry, remote</p><ul><li>Started the AI experimentation platform and lead its team of 5.</li><li>Built the DNA customer onboarding flow, including screens, routing and APIs.</li><li>Ran A/B tests that contributed to 200K+ gross subscriber additions.</li><li>Promoted from Associate in September 2024.</li></ul></div></article></div>
+      </div>
+    </div>
+    <div class="page after"><dl class="stats"><div class="rise"><dt>10+ years</dt><dd>of JavaScript</dd></div><div class="rise"><dt>66</dt><dd>freelance projects completed</dd></div><div class="rise"><dt>12+</dt><dd>client projects led at Dallo Tech</dd></div><div class="rise"><dt>15+</dt><dd>developers recruited and mentored</dd></div></dl></div>
+  </section>
+
+  <!-- Onboarding -->
+  <section class="onboard page">
+    <div class="top">
+      <div>
+        <h2 class="big">DNA customer onboarding</h2>
+        <p class="lead">I own the flow that introduces DNA customers to the family tree, Ancestry’s other main product.</p>
+        <p>Built personalized routing, so each customer gets a relevant next step. The example here is illustrative.</p>
+        <p>Helped ship a new version of the onboarding app in 2026.</p>
+      </div>
+      <div class="route">
+        <p class="ask"><span>What does this customer have?</span>Choose one to see their next step.</p>
+        <div class="seg" role="group" aria-label="What the customer has"><button type="button" aria-pressed="true">A DNA kit</button><button type="button" aria-pressed="false">A tree</button><button type="button" aria-pressed="false">Both</button></div>
+        <ol class="path"><li style="--at:0" class="is-next"><b>1</b>Activate your DNA kit<em>Next step</em></li><li style="--at:1"><b>2</b>Start your family tree<em>Next step</em></li><li style="--at:2"><b>3</b>Add your parents<em>Next step</em></li><li style="--at:3"><b>4</b>Connect DNA to your tree<em>Next step</em></li><li style="--at:4"><b>5</b>Explore your matches<em>Next step</em></li></ol>
+        <p class="note" aria-live="polite">New DNA customers activate the kit first, then start a tree.</p>
+      </div>
+    </div>
+    <dl class="stats"><div class="rise"><dt>Screens</dt><dd>that introduce DNA customers to the family tree</dd></div><div class="rise"><dt>Routing</dt><dd>that adapts the path to each customer</dd></div><div class="rise"><dt>APIs</dt><dd>that power the flow behind the scenes</dd></div><div class="rise"><dt>Tests</dt><dd>of different versions, to keep what works</dd></div></dl>
+    <p class="tech">React, Redux, TypeScript, Node.js, Cypress</p>
+  </section>
+
+  <!-- LandChain -->
+  <section class="land night" data-pin="land">
+    <div class="stage">
+      <canvas aria-hidden="true"></canvas>
+      <div class="page">
+        <div>
+          <h2 class="big">LandChain</h2>
+          <p class="about">A blockchain platform for registering, buying and selling land. Built the frontend with the team at Dallo Tech.</p>
+          <div class="now"><p class="is-on">Owners register their land and list it for sale once it is verified.</p><p>A buyer chooses an available plot and sends the seller a request.</p><p>The platform prepares the documents and starts the verification.</p><p>The completed sale is recorded permanently on the blockchain.</p></div>
+          <ol><li class="is-on">Register</li><li>Request</li><li>Verify</li><li>Record</li></ol>
+          <div class="actions"><a class="btn main" href="https://github.com/bishalbaaniya123/landchain" target="_blank" rel="noopener">View the code<span class="hide"> (opens in a new tab)</span></a></div>
+        </div>
+        <figure><img src="images/landchain.jpg" loading="lazy" width="960" height="640" alt="Bishal and three teammates beside the LandChain poster"><figcaption>Top 10 project, Smart Urban Technology Challenge, 2018</figcaption></figure>
       </div>
     </div>
   </section>
 
+  <!-- More projects -->
+  <section class="more-work page">
+    <h2>More projects.</h2>
+    <div class="grid">
+      <article class="tile wide rise">
+          <div class="mark" style="--bg:#1d2b53"><img src="images/pandaresume.png" loading="lazy" alt="PandaResume logo"></div>
+          <div><h4>PandaResume</h4><p class="who">Project lead, 2020</p><p>Turned a resume into a personal website, and took care of the hosting too. Spearheaded the content, design and frontend at Dallo Tech, and led a frontend team of 3.</p><a class="link" href="https://pandaresume.com" target="_blank" rel="noopener">Visit PandaResume<span class="hide"> (opens in a new tab)</span></a></div>
+        </article>
+      <article class="tile rise">
+          <div class="mark" style="--bg:#050505"><img src="images/nayanLogo.png" loading="lazy" alt="Nayan Astro logo"></div>
+          <div><h4>Nayan Astro</h4><p class="who">Frontend engineer</p><p>An iOS and Android app that connects people with astrologers. Built the interfaces for translators and astrologers, plus an admin panel for users, questions and data charts.</p></div>
+        </article>
+      <article class="tile rise">
+          <div class="mark" style="--bg:#fff"><img src="images/nobilisai.png" loading="lazy" alt="NobilisAI logo"></div>
+          <div><h4>NobilisAI</h4><p class="who">Designer and frontend engineer</p><p>An AI resume parser that helps companies hire more easily. Designed the product and built its frontend.</p></div>
+        </article>
+      <article class="tile rise">
+          <div class="mark" style="--bg:#fff"><img src="images/freshdirect.png" loading="lazy" alt="FreshDirect logo"></div>
+          <div><h4>FreshDirect</h4><p class="who">Engineer</p><p>An online grocery service in the US. Worked on the system that tracks delivery drivers on a map, built with Mapbox.</p><a class="link" href="https://www.freshdirect.com/" target="_blank" rel="noopener">Visit FreshDirect<span class="hide"> (opens in a new tab)</span></a></div>
+        </article>
+      <article class="tile rise">
+          <div class="mark" style="--bg:#c649bf"><img src="images/caviar.png" loading="lazy" alt="Caviar Millionaires logo"></div>
+          <div><h4>Caviar Millionaires</h4><p class="who">Backend engineer</p><p>A dating app for iOS. Built the backend and its database with Node.js, Express.js and MongoDB.</p><a class="link" href="https://apps.apple.com/us/app/caviar-millionaires/id1324911539" target="_blank" rel="noopener">View on the App Store<span class="hide"> (opens in a new tab)</span></a></div>
+        </article>
+      <article class="tile wide rise">
+          <div class="mark" style="--bg:#fff"><img src="images/myaamia.svg" loading="lazy" alt="Myaamia Heritage logo"></div>
+          <div><h4>Languages Archive</h4><p class="who">Web and iOS contributor</p><p>The Indigenous Languages Digital Archive helps communities work with their languages, and supports 22 of them. Contributed to the web and iOS apps at the Myaamia Center.</p><a class="link" href="https://miamioh.edu/centers-institutes/myaamia-center/" target="_blank" rel="noopener">About the Myaamia Center<span class="hide"> (opens in a new tab)</span></a></div>
+        </article>
+    </div>
+  </section>
+
+  <!-- Skills and education -->
+  <div class="specs page">
+    <section id="skills"><h2>Technical skills.</h2>
+      <dl class="rise"><div><dt>Languages</dt><dd><ul><li>TypeScript</li><li>JavaScript</li><li>Python</li><li>Java</li><li>GraphQL</li></ul></dd></div><div><dt>Frontend</dt><dd><ul><li>React</li><li>Redux</li><li>Next.js</li><li>Vue.js</li><li>React Native</li></ul></dd></div><div><dt>Backend</dt><dd><ul><li>Node.js</li><li>Express.js</li><li>Django</li><li>Spring Boot</li><li>Microservices</li><li>REST APIs</li></ul></dd></div><div><dt>Databases</dt><dd><ul><li>MySQL</li><li>MongoDB</li></ul></dd></div><div><dt>AI</dt><dd><ul><li>Claude</li><li>Kiro</li><li>PyTorch</li><li>TensorFlow</li><li>Hugging Face</li><li>SageMaker</li></ul></dd></div><div><dt>Cloud and delivery</dt><dd><ul><li>AWS</li><li>Docker</li><li>Jenkins</li><li>Harness</li></ul></dd></div><div><dt>Testing and insight</dt><dd><ul><li>Cypress</li><li>A/B testing</li><li>Statsig</li><li>Adobe Target</li><li>New Relic</li></ul></dd></div><div><dt>Accessibility</dt><dd><ul><li>WCAG</li></ul></dd></div></dl>
+    </section>
+    <section id="education"><h2>Education.</h2>
+      <dl class="rise">
+        <div><dt>Miami University<small>Oxford, OH</small></dt><dd><h3>Master of Science in Computer Science</h3><p>2023. GPA 4.0. Thesis on machine translation for an endangered language.</p></dd></div>
+        <div><dt>Tribhuvan University<small>Pulchowk Campus, Nepal</small></dt><dd><h3>Bachelor of Engineering in Computer Engineering</h3><p>2018. GPA 3.71</p></dd></div>
+        <div><dt>Awards</dt><dd><h3>Best Design Award</h3><p>Ancestry company-wide hackathon, August 2022</p><h3>Top 10 project, LandChain</h3><p>Smart Urban Technology Challenge, September 2018</p></dd></div>
+      </dl>
+    </section>
+  </div>
+
+  <!-- Video and reading -->
+  <section class="watch page">
+    <h2>Video and publication.</h2>
+    <div class="video rise"><img src="https://i.ytimg.com/vi/lZvKxoyzN78/maxresdefault.jpg" width="1280" height="720" loading="lazy" alt=""><a href="https://www.youtube.com/watch?v=lZvKxoyzN78" data-video="lZvKxoyzN78" target="_blank" rel="noopener"><span class="hide">Play the video: how Bishal from Nepal found a remote developer job in the US</span></a></div>
+    <ul>
+      <li><a href="https://www.turing.com/review/fullstack-developer-bishal" target="_blank" rel="noopener">Turing developer story<span class="hide"> (opens in a new tab)</span><span>Turing</span></a></li>
+      <li><a href="http://rave.ohiolink.edu/etdc/view?acc_num=miami1680776041086014" target="_blank" rel="noopener">Myaamia Translator, master’s thesis<span class="hide"> (opens in a new tab)</span><span>OhioLINK, 2023</span></a></li>
+    </ul>
+  </section>
+
   <!-- Contact -->
-  <section class="scene contact" id="contact">
-    <div class="wrap">
-      <h2 class="rise">Let’s talk.</h2>
-      <p class="mail"><a href="mailto:bishalbaaniya@gmail.com">bishalbaaniya@gmail.com</a></p>
-      <div class="cards">
-        <div class="glass rise"><h3>Education</h3><p><b>MS in Computer Science</b><br>Miami University, 2023. GPA 4.0</p><p><b>BE in Computer Engineering</b><br>Tribhuvan University, Pulchowk Campus, 2018. GPA 3.71</p></div>
-        <div class="glass rise"><h3>Skills</h3><p><b>Frontend</b> JavaScript, TypeScript, React, Redux, Next.js, Vue.js, Cypress</p><p><b>Backend</b> Node.js, Express.js, Python, Django, Java, Spring Boot, GraphQL, MySQL, MongoDB</p><p><b>Platform and AI</b> AWS, Docker, Jenkins, Harness, Statsig, New Relic, Claude, PyTorch</p></div>
-        <div class="glass rise"><h3>Find me</h3><p>Mountain View, California</p><p><a href="https://www.linkedin.com/in/bishal-baaniya" target="_blank" rel="noopener">LinkedIn<span class="hide"> (opens in a new tab)</span></a></p><p><a href="https://github.com/bishalbaaniya123" target="_blank" rel="noopener">GitHub<span class="hide"> (opens in a new tab)</span></a></p></div>
-      </div>
+  <section class="contact night" id="contact">
+    <div class="page">
+      <h2>Get in touch.</h2>
+      <p>Based in Mountain View, California. Happy to talk about frontend engineering, experimentation and AI tools.</p>
+      <div class="actions"><a class="btn main" href="mailto:bishalbaaniya@gmail.com">Send an email</a><a class="btn" href="Bishal_Baaniya_Resume.pdf" target="_blank" rel="noopener">View résumé<span class="hide"> (opens in a new tab)</span></a><a class="btn" href="https://www.linkedin.com/in/bishal-baaniya" target="_blank" rel="noopener">LinkedIn<span class="hide"> (opens in a new tab)</span></a><a class="btn" href="https://github.com/bishalbaaniya123" target="_blank" rel="noopener">GitHub<span class="hide"> (opens in a new tab)</span></a></div>
+      <a class="mail" href="mailto:bishalbaaniya@gmail.com">bishalbaaniya@gmail.com</a>
     </div>
   </section>
 </main>
 
-<!-- Detail sheets -->
-<dialog id="d-platform" aria-labelledby="t-platform"><div class="sheet">
-  <button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  <h2 id="t-platform">AI experimentation platform</h2>
-  <h3>The problem</h3><p>Teams across Ancestry have run about 1,500 experiments. The results, and what customers were telling us, were spread across many tools and documents.</p>
-  <h3>What I did</h3><ul><li>Started the project and lead the team of 5 end to end.</li><li>Combined past experiments with surveys, support calls, social media, performance data and internal documents.</li><li>Built the flow that turns an idea into a mockup, then into a live experiment.</li></ul>
-  <h3>What changed</h3><ul><li>About 15 experiments launched through the platform.</li><li>Two of them raised gross subscriber additions by a combined 1%.</li><li>Customer complaints fell 3% overall.</li><li>Product managers on 5 teams use it to research ideas.</li></ul>
-  <p class="tech">Claude, Claude Design, Statsig, New Relic</p>
-</div></dialog>
-<dialog id="d-growth" aria-labelledby="t-growth"><div class="sheet">
-  <button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  <h2 id="t-growth">Subscription growth experiments</h2>
-  <h3>The goal</h3><p>Raise bill-through rate, a key measure of how many people become paying subscribers.</p>
-  <h3>What I did</h3><ul><li>Ran A/B tests in Statsig as part of the growth team.</li><li>During my internship, added event tracking that showed where people dropped off.</li></ul>
-  <h3>What changed</h3><ul><li>The tests helped raise bill-through rate by 2.4% in 2024 and 2.8% in 2025.</li><li>They contributed to more than 200,000 gross subscriber additions from 2023 to 2025.</li></ul>
-  <p class="tech">Statsig, Adobe Target, React</p>
-</div></dialog>
-<dialog id="d-bff" aria-labelledby="t-bff"><div class="sheet">
-  <button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  <h2 id="t-bff">Backend-for-Frontend</h2>
-  <h3>The problem</h3><p>The frontend needs data that lives in several different microservices.</p>
-  <h3>What I did</h3><ul><li>Designed and built a Node.js layer that sits between the frontend and those services.</li><li>Made its calls run in parallel and return one combined response.</li></ul>
-  <h3>What changed</h3><p>Response times improved by 15%.</p>
-  <p class="tech">Node.js, REST, microservices</p>
-</div></dialog>
-<dialog id="d-ai" aria-labelledby="t-ai"><div class="sheet">
-  <button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  <h2 id="t-ai">AI tools for engineers</h2>
-  <h3>What I did</h3><ul><li>Spearheaded the team’s adoption of Claude and Kiro.</li><li>Built custom automations for our own workflow.</li></ul>
-  <h3>What changed</h3><p>Sprint velocity rose by about 30%.</p>
-  <p class="tech">Claude, Kiro</p>
-</div></dialog>
-<dialog id="d-dna" aria-labelledby="t-dna"><div class="sheet">
-  <button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  <h2 id="t-dna">DNA customer onboarding</h2>
-  <h3>The problem</h3><p>Most people arrive after buying a DNA kit. Ancestry’s other main product is the family tree, and new customers need a clear way into it.</p>
-  <h3>What I did</h3><ul><li>Built the screens that introduce DNA customers to the family tree.</li><li>Built personalized routing, so they follow a path made for them.</li><li>Built the APIs behind the flow and tested different versions of it.</li></ul>
-  <h3>What changed</h3><ul><li>Onboarding now goes beyond first-time setup and connects the company’s two main products.</li><li>I helped ship a new version of the onboarding app in 2026.</li></ul>
-  <p class="tech">React, Redux, TypeScript, Node.js, Cypress</p>
-</div></dialog>
-<dialog id="d-speed" aria-labelledby="t-speed"><div class="sheet">
-  <button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  <h2 id="t-speed">Speed, reliability and accessibility</h2>
-  <h3>Speed</h3><p>Cut page load times by more than 5% across critical user journeys.</p>
-  <h3>Reliability</h3><p>Strengthened our release pipelines in Jenkins and Harness, which reduced failures by 20%.</p>
-  <h3>Accessibility</h3><p>Led work to bring the platform to WCAG standards.</p>
-</div></dialog>
-<dialog id="d-people" aria-labelledby="t-people"><div class="sheet">
-  <button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  <h2 id="t-people">Working with people</h2>
-  <h3>Design and product</h3><p>Worked with product managers and UX designers on interface improvements that raised user satisfaction by 12%.</p>
-  <h3>Mentoring</h3><p>Mentored engineers at Ancestry. Before that, I recruited and mentored more than 15 developers at Legalfit.</p>
-  <h3>Recognition</h3><p>Won the Best Design Award in a company-wide hackathon as an intern, and was promoted in 2024.</p>
-</div></dialog>
+<footer class="foot"><div class="page"><span>© 2026 Bishal Baaniya, Mountain View, California</span><a href="https://www.linkedin.com/in/bishal-baaniya" target="_blank" rel="noopener">LinkedIn<span class="hide"> (opens in a new tab)</span></a><a href="https://github.com/bishalbaaniya123" target="_blank" rel="noopener">GitHub<span class="hide"> (opens in a new tab)</span></a></div></footer>
 </body>
 </html>

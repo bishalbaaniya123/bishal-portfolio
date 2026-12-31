@@ -1,361 +1,215 @@
 import { startFluid } from './fluid.js';
 
+// Native scrolling only. Scenes read how far they have been scrolled and ease towards it.
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
 const root = document.documentElement;
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const all = (selector, from = document) => [...from.querySelectorAll(selector)];
-const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
+const touch = matchMedia('(pointer: coarse)').matches;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const smooth = v => v * v * (3 - 2 * v);
 
-/* Theme: light unless the visitor has chosen dark. */
-const setFluid = startFluid(document.getElementById('fluid'), still);
-const toggle = document.getElementById('theme');
-const applyTheme = (theme, instant) => {
-  root.dataset.theme = theme;
-  toggle.setAttribute('aria-pressed', String(theme === 'dark'));
-  document.querySelector('meta[name=theme-color]').content = theme === 'dark' ? '#08080a' : '#f5f5f7';
-  setFluid(theme === 'dark', instant);
-};
-applyTheme(root.dataset.theme || 'light', true);
-toggle.addEventListener('click', () => {
-  const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  try { localStorage.setItem('theme', next); } catch { /* private mode */ }
-  applyTheme(next);
-});
+/* ---------- Scroll scenes ---------- */
+const scenes = [];
+let queued = 0;
+const place = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)); };
+const wake = () => { queued ||= requestAnimationFrame(tick); };
+function tick() {
+  queued = 0;
+  const targets = scenes.map(s => place(s.el));
+  let moving = false;
+  scenes.forEach((s, i) => {
+    const gap = targets[i] - s.at;
+    if (!gap) return;
+    const done = still || Math.abs(gap) < 4e-4;
+    s.at = done ? targets[i] : s.at + gap * (touch ? .5 : .22);
+    moving ||= !done;
+    s.el.style.setProperty('--p', s.at.toFixed(4));
+    s.run(s.at);
+  });
+  if (moving) wake();
+}
+function scene(name, run) {
+  const el = $(`[data-pin="${name}"]`), s = { el, run, at: place(el) };
+  el.style.setProperty('--p', s.at.toFixed(4));
+  scenes.push(s);
+  run(s.at);
+  return el;
+}
+addEventListener('scroll', wake, { passive: true });
+addEventListener('resize', wake, { passive: true });
+const pick = (list, n) => list.forEach((el, i) => el.classList.toggle('is-on', i === n));
 
-/* Menu: the glass marker slides to the section in view. */
-const links = all('.links a');
-const lens = document.querySelector('.lens');
-const dock = document.querySelector('.dock');
-const sections = all('main > section');
-const owner = { how: 'platform', impact: 'platform', film: 'projects' };
-let current = '';
-let small = false;
-const moveLens = () => {
-  const link = links.find((item) => item.hash === `#${current}`);
-  links.forEach((item) => (item === link ? item.setAttribute('aria-current', 'true') : item.removeAttribute('aria-current')));
-  lens.style.opacity = link ? 1 : 0;
-  dock.style.setProperty('--full', `${Math.min(lens.parentElement.offsetWidth + 10, innerWidth - 16)}px`);
-  dock.classList.toggle('small', small && Boolean(link));
-  if (link) {
-    dock.style.setProperty('--small', `${link.offsetWidth + 10}px`);
-    dock.style.setProperty('--shift', `${-link.offsetLeft}px`);
-    lens.style.width = `${link.offsetWidth}px`;
-    lens.style.transform = `translateX(${link.offsetLeft}px)`;
-  }
-};
-const watcher = new IntersectionObserver((entries) => {
-  for (const entry of entries) {
-    if (entry.isIntersecting) {
-      current = owner[entry.target.id] || entry.target.id;
-      moveLens();
-    }
-  }
-}, { rootMargin: '-50% 0px -50% 0px' });
-sections.forEach((section) => watcher.observe(section));
-addEventListener('resize', moveLens);
-document.fonts?.ready.then(moveLens);
+const seen = new IntersectionObserver(all => all.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('is-in'); seen.unobserve(e.target); }
+}), { rootMargin: '0px 0px -8% 0px', threshold: .12 });
+$$('.rise').forEach(el => seen.observe(el));
+const near = (el, run, margin = '20%') => new IntersectionObserver(e => run(e.at(-1).isIntersecting), { rootMargin: `${margin} 0px` }).observe(el);
 
-/* On phones the menu shrinks while scrolling down and opens again while scrolling up. */
-let last = scrollY;
-let turn = scrollY;
-let way = 0;
-addEventListener('scroll', () => {
-  // The bounce past either end of the page does not count as scrolling.
-  const y = clamp(scrollY, 0, root.scrollHeight - innerHeight);
-  if (y === last) return;
-  if (Math.sign(y - last) !== way) {
-    way = Math.sign(y - last);
-    turn = last;
-  }
-  last = y;
-  if (Math.abs(y - turn) > 24 && small !== way > 0) {
-    small = way > 0;
-    moveLens();
-  }
-}, { passive: true });
-const openDock = () => {
-  small = false;
-  turn = last;
-  moveLens();
-};
-dock.addEventListener('click', (event) => {
-  if (!dock.classList.contains('small') || matchMedia('(min-width: 900px)').matches) return;
-  const link = event.target.closest('a');
-  if (!link || link.hasAttribute('aria-current')) event.preventDefault();
-  openDock();
-});
-dock.addEventListener('focusin', (event) => {
-  if (event.target.matches(':focus-visible')) openDock();
-});
+/* ---------- Menu ---------- */
+const bar = $('.bar'), menu = $('.menu');
+const openMenu = on => { bar.classList.toggle('is-open', on); menu.setAttribute('aria-expanded', on); };
+menu.addEventListener('click', () => openMenu(!bar.classList.contains('is-open')));
+$('nav', bar).addEventListener('click', () => openMenu(false));
+addEventListener('keydown', e => { if (e.key === 'Escape' && bar.classList.contains('is-open')) { openMenu(false); menu.focus(); } });
 
-/* How it works: on wide screens the section is pinned and the picture follows the scroll.
-   On phones it is ordinary content, and each picture plays once as it comes into view. */
-const story = document.querySelector('.story');
-const steps = all('.step', story);
-const layers = all('.layer', story);
-const wide = matchMedia('(min-width: 900px)');
-const pinned = () => wide.matches && !still;
-let step = 0;
-const track = () => {
-  if (!pinned()) return;
-  const length = story.offsetHeight - innerHeight;
-  const next = clamp(Math.round(((scrollY - story.offsetTop) / length) * (steps.length - 1)), 0, steps.length - 1);
-  if (next === step) return;
-  step = next;
-  for (const group of [steps, layers]) {
-    group.forEach((item, i) => {
-      item.classList.toggle('on', i === step);
-      item.classList.toggle('past', i < step);
+/* ---------- Opening ---------- */
+new IntersectionObserver(([e]) => root.classList.toggle('at-top', e.isIntersecting), { rootMargin: '-52px 0px 0px' }).observe($('h1'));
+startFluid($('#fluid'), still);
+{
+  const shelf = $('.shelf'), tools = $$('button', shelf), tip = $('.tip'), resting = tip.innerHTML;
+  const tell = tool => {
+    if (!tool) { tip.innerHTML = resting; return; }
+    const name = document.createElement('b');
+    name.textContent = `${tool.dataset.name}:`;
+    tip.replaceChildren(name, ` used at ${tool.dataset.where}.`.replace('at my thesis', 'for my thesis').replace('at every', 'in every').replace('and my thesis', 'and for my thesis'));
+  };
+  tools.forEach(t => { ['pointerenter', 'focus', 'click'].forEach(e => t.addEventListener(e, () => tell(t))); t.addEventListener('blur', () => tell()); });
+  shelf.addEventListener('pointerleave', () => { tell(); tools.forEach(t => t.style.removeProperty('--s')); });
+  if (!still && !touch) {
+    let centers = [];
+    shelf.addEventListener('pointerenter', () => { centers = tools.map(t => { const b = t.getBoundingClientRect(); return b.left + b.width / 2; }); });
+    shelf.addEventListener('pointermove', e => tools.forEach((t, i) => t.style.setProperty('--s', (1 + .5 * smooth(Math.max(0, 1 - Math.abs(e.clientX - centers[i]) / 105))).toFixed(3))));
+  }
+}
+
+/* ---------- Selected work ---------- */
+{
+  const stage = $('.zoom .stage'), set = (k, v) => stage.style.setProperty(k, v.toFixed(4));
+  const top = [40, 105, 170, 240, 305, 360], low = [30, 90, 160, 225, 290, 365];
+  $('.net').innerHTML = top.map((x, i) => low.map((y, j) => `<path d="M${x} 40C${x} 120 ${y} 120 ${y} 200" fill="none" stroke="#cfe0ff" stroke-width="${(i * 5 + 1) % 6 === j ? 4 : 1}" opacity="${(i * 5 + 1) % 6 === j ? .9 : .22}"/>`).join('')).join('') + top.map(x => `<rect x="${x - 24}" y="18" width="48" height="24" rx="8" fill="#7db7ff"/>`).join('') + low.map(x => `<rect x="${x - 24}" y="198" width="48" height="24" rx="8" fill="#ffcf4a"/>`).join('');
+  scene('zoom', p => {
+    set('--grow', smooth(clamp(p / .42)));
+    set('--into', smooth(clamp((p - .42) / .28)));
+    set('--said', smooth(clamp((p - .67) / .11)));
+  });
+}
+
+/* ---------- Results and platform ---------- */
+const active = (p, n) => clamp(Math.round(p * (n - 1)), 0, n - 1);
+{
+  const cards = $$('.card'), names = $$('.results .names li');
+  scene('results', p => { const n = active(p, cards.length); pick(names, n); cards.forEach((c, i) => c.classList.toggle('is-active', i === n)); });
+  const steps = $$('.platform .names li'), shots = $$('.shot');
+  scene('platform', p => {
+    pick(steps, active(p, steps.length));
+    const covered = Math.floor(p * 4 + .2); // screens that are fully hidden behind the next one
+    shots.forEach((s, i) => { s.style.visibility = i < covered ? 'hidden' : ''; });
+  });
+}
+
+/* ---------- Thesis ---------- */
+{
+  const panel = $('.panel'), svg = $('svg', panel), steps = $$('.steps li');
+  // Pairs of lines: a sentence and its translation. Few at first, then many, then a model linking the words.
+  const wide = i => 78 + (i * 47) % 62;
+  const pair = (c, r, tone, d) => { const x = 44 + c * 182, y = 86 + r * 34; return `<rect style="--d:${d}" x="${x}" y="${y}" width="${wide(c * 3 + r) * .52}" height="10" rx="5" fill="${tone}"/><rect style="--d:${d}" x="${x + 84}" y="${y}" width="${wide(c + r * 5) * .56}" height="10" rx="5" fill="${tone}" opacity=".5"/>`; };
+  const few = [[0, 0], [2, 1], [1, 4], [3, 6], [0, 8], [2, 10]], had = few.map(String);
+  let more = '', links = '', d = 0;
+  for (let r = 0; r < 12; r++) for (let c = 0; c < 4; c++) if (!had.includes(String([c, r]))) more += pair(c, r, '#ffcf4a', d++);
+  const top = [92, 64, 118, 76, 104, 70, 84], low = [70, 110, 66, 96, 120, 74, 72], cells = (a, y, tone) => { let x = 40; return a.map(w => { const m = x + w / 2, s = `<rect x="${x}" y="${y}" width="${w}" height="38" rx="12" fill="${tone}"/>`; x += w + 18.5; return { m, s }; }); };
+  const a = cells(top, 100, '#7db7ff'), b = cells(low, 372, '#ffcf4a');
+  d = 0;
+  a.forEach((p, i) => b.forEach((q, j) => { const w = Math.exp(-(((i * 5 + 2) % 7 - j) ** 2) / 2.2); links += `<path pathLength="1" style="--d:${d++}" d="M${p.m} 138C${p.m} 250 ${q.m} 260 ${q.m} 372" stroke="#cfe0ff" stroke-width="${(1 + w * 5).toFixed(1)}" opacity="${(.12 + w * .8).toFixed(2)}"/>`; }));
+  svg.innerHTML = `<g class="s1"><text x="44" y="52">Translated examples</text>${few.map(([c, r]) => pair(c, r, '#e8eefb', 0)).join('')}</g><g class="s2"><text x="756" y="52" text-anchor="end" style="fill:#ffcf4a">New examples</text>${more}</g><g class="s3"><text x="40" y="70">Words in Myaamia</text><text x="40" y="446">Words in English</text>${links}${a.concat(b).map(c => c.s).join('')}</g>`;
+  scene('thesis', p => { const n = Math.min(2, Math.floor(p * 3)); panel.dataset.step = n; pick(steps, n); });
+}
+
+/* ---------- Career timeline ---------- */
+{
+  const buttons = $$('.rail button'), stops = $$('.stop'), last = stops.length - 1;
+  const track = scene('career', p => {
+    const n = active(p, stops.length);
+    pick(buttons, n); pick(stops, n);
+    buttons.forEach((b, i) => { b.classList.toggle('was', i < n); b.setAttribute('aria-current', i === n ? 'step' : 'false'); });
+  });
+  buttons.forEach((b, i) => b.addEventListener('click', () => {
+    const box = track.getBoundingClientRect();
+    scrollTo({ top: scrollY + box.top + (box.height - innerHeight) * i / last, behavior: still ? 'auto' : 'smooth' });
+  }));
+}
+
+/* ---------- Onboarding example ---------- */
+{
+  const buttons = $$('.seg button'), items = $$('.path li'), note = $('.route .note');
+  const paths = [
+    [[0, 1, 2, 3, 4], 'New DNA customers activate the kit first, then start a tree.'],
+    [[2, 4, 0, 1, 3], 'Customers with a tree continue building it first.'],
+    [[3, 4, 2, 1, 0], 'Customers with both connect their DNA to the tree first.'],
+  ];
+  buttons.forEach((b, n) => b.addEventListener('click', () => {
+    buttons.forEach(x => x.setAttribute('aria-pressed', x === b));
+    paths[n][0].forEach((item, spot) => {
+      const el = items[item];
+      el.style.setProperty('--at', spot); el.classList.toggle('is-next', !spot); $('b', el).textContent = spot + 1;
     });
-  }
-};
-const stepTop = (i) => story.offsetTop + ((story.offsetHeight - innerHeight) * i) / (steps.length - 1);
-const seen = new IntersectionObserver((entries) => {
-  for (const entry of entries) {
-    if (!entry.isIntersecting) continue;
-    entry.target.classList.add('on');
-    seen.unobserve(entry.target);
-  }
-}, { threshold: 0.45 });
-const arrange = () => {
-  seen.disconnect();
-  steps.forEach((item) => { item.querySelector('button').disabled = !pinned(); });
-  if (pinned()) {
-    step = -1;
-    track();
-  } else if (!still) layers.forEach((layer) => seen.observe(layer));
-};
-if (!still) {
-  addEventListener('scroll', track, { passive: true });
-  addEventListener('resize', track);
-}
-wide.addEventListener('change', arrange);
-arrange();
-steps.forEach((item, i) => {
-  item.querySelector('button').addEventListener('click', () => {
-    if (pinned()) scrollTo({ top: stepTop(i), behavior: 'smooth' });
-  });
-});
-
-/* Arrow keys: up and down glide between sections. Any other input takes over at once. */
-let flight = 0;
-let bound = null;
-const land = () => {
-  cancelAnimationFrame(flight);
-  flight = 0;
-  bound = null;
-};
-const glide = (to) => {
-  cancelAnimationFrame(flight);
-  bound = to;
-  if (still) {
-    scrollTo({ top: to, behavior: 'instant' });
-    return land();
-  }
-  const from = scrollY;
-  const time = clamp(420 + Math.abs(to - from) * 0.35, 450, 850);
-  const begin = performance.now();
-  const move = (now) => {
-    const t = clamp((now - begin) / time, 0, 1);
-    scrollTo({ top: from + (to - from) * (1 - (1 - t) ** 3.2), behavior: 'instant' });
-    if (t < 1) flight = requestAnimationFrame(move);
-    else land();
-  };
-  flight = requestAnimationFrame(move);
-};
-const places = () => {
-  const list = [];
-  const end = root.scrollHeight - innerHeight;
-  for (const section of sections) {
-    if (section === story && pinned()) {
-      steps.forEach((_, i) => list.push(stepTop(i)));
-      continue;
-    }
-    list.push(section.offsetTop);
-    // A section taller than the window gets extra stops, so nothing is skipped.
-    const spare = section.offsetHeight - innerHeight;
-    for (let y = innerHeight * 0.8; spare > 40 && y < spare + innerHeight * 0.8; y += innerHeight * 0.8) {
-      list.push(section.offsetTop + Math.min(y, spare));
-    }
-  }
-  return list.map((y) => Math.round(Math.min(y, end)));
-};
-addEventListener('keydown', (event) => {
-  if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
-  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-  if (document.querySelector('dialog[open]') || event.target.closest?.('input, textarea, select')) return;
-  event.preventDefault();
-  if (event.repeat && flight) return;
-  const from = bound ?? scrollY;
-  const list = places();
-  const to = event.key === 'ArrowDown' ? list.find((y) => y > from + 6) : list.findLast((y) => y < from - 6);
-  if (to !== undefined) glide(to);
-});
-for (const type of ['touchstart', 'pointerdown']) addEventListener(type, land, { passive: true });
-
-/* Settling: scrolling is always one to one with the hand. When a gesture reaches the next
-   section, or ends between two, the page eases the rest of the way into place. What is left
-   of a trackpad's momentum is let go, and any new gesture takes over at once. */
-if (!still && matchMedia('(pointer: fine)').matches) {
-  const spots = () => {
-    const list = [];
-    for (const section of sections) {
-      if (section === story && pinned()) steps.forEach((_, i) => list.push([stepTop(i), stepTop(i)]));
-      // A section taller than the window can be read freely between its two ends.
-      else list.push([section.offsetTop, section.offsetTop + Math.max(0, section.offsetHeight - innerHeight)]);
-    }
-    const end = root.scrollHeight - innerHeight;
-    return list.map((spot) => spot.map((y) => Math.round(Math.min(y, end))));
-  };
-  const hand = { time: 0, way: 0, limit: null, caught: 0, sizes: [], timer: 0 };
-
-  const ahead = (list, way, from) => (way > 0
-    ? list.find(([start]) => start > from + 2)?.[0]
-    : list.findLast(([, end]) => end < from - 2)?.[1]);
-
-  const settle = () => {
-    if (flight || document.querySelector('dialog[open]')) return;
-    const y = scrollY;
-    const list = spots();
-    if (list.some(([start, end]) => y >= start - 2 && y <= end + 2)) return;
-    const before = list.findLast(([, end]) => end < y)?.[1] ?? 0;
-    const after = list.find(([start]) => start > y)?.[0] ?? before;
-    const share = (y - before) / Math.max(1, after - before);
-    // Carry on the way the hand was going, unless it barely moved.
-    const forward = hand.way > 0 ? share > 0.07 : hand.way < 0 ? share > 0.93 : share > 0.5;
-    glide(forward ? after : before);
-  };
-
-  addEventListener('wheel', (event) => {
-    if (event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY) || document.querySelector('dialog[open]')) return;
-    const now = performance.now();
-    const size = Math.abs(event.deltaY) * (event.deltaMode === 1 ? 18 : 1);
-    const way = Math.sign(event.deltaY);
-    const pause = now - hand.time > 110;
-    hand.sizes = pause ? [] : hand.sizes.filter(([time]) => now - time < 260);
-    const older = hand.sizes[0]?.[1] ?? 0;
-    const low = Math.min(...hand.sizes.map(([, value]) => value));
-    const pushing = hand.sizes.length > 5 && now - hand.caught > 480 && size > 9 && size >= older * 0.92;
-    // A new gesture: a pause, a change of direction, a clear rise in speed, or a hand still pushing.
-    const fresh = pause || way !== hand.way || size > low * 1.6 + 8 || pushing;
-    hand.time = now;
-    hand.sizes.push([now, size]);
-
-    let from = scrollY;
-    if (hand.caught) {
-      if (!fresh || now - hand.caught < 90) {
-        event.preventDefault();
-        return;
-      }
-      // Mid-glide, count from where the page was already heading.
-      if (bound !== null && way === hand.way) from = bound;
-      land();
-      hand.caught = 0;
-      hand.limit = null;
-      hand.sizes = [[now, size]];
-    }
-    if (pause || way !== hand.way || hand.limit === null) {
-      if (flight) land();
-      hand.way = way;
-      hand.limit = ahead(spots(), way, from) ?? (way > 0 ? Infinity : -Infinity);
-    }
-    const next = scrollY + event.deltaY;
-    if (way > 0 ? next >= hand.limit - 60 : next <= hand.limit + 60) {
-      event.preventDefault();
-      hand.caught = now;
-      if (Math.abs(hand.limit - scrollY) > 1) glide(hand.limit);
-      return;
-    }
-    clearTimeout(hand.timer);
-    hand.timer = setTimeout(settle, 130);
-  }, { passive: false });
-
-  // Dragging the scrollbar, or paging with the space bar, settles too.
-  addEventListener('scrollend', () => {
-    if (performance.now() - hand.time > 400) {
-      hand.way = 0;
-      settle();
-    }
-  });
+    note.textContent = paths[n][1];
+  }));
 }
 
-/* Detail sheets */
-for (const opener of all('[data-open]')) {
-  const sheet = document.getElementById(opener.dataset.open);
-  opener.addEventListener('click', () => sheet.showModal());
-}
-for (const sheet of all('dialog')) {
-  sheet.addEventListener('click', (event) => {
-    if (event.target === sheet || event.target.closest('.close')) sheet.close();
-  });
-}
-
-/* Projects: one panel open at a time, by click, tap or the left and right keys. */
-const panels = all('.panel');
-const openPanel = (index) => {
-  panels.forEach((panel, i) => {
-    panel.classList.toggle('on', i === index);
-    panel.querySelector('h3 button').setAttribute('aria-expanded', String(i === index));
-  });
-};
-panels.forEach((panel, i) => {
-  panel.querySelector('h3 button').addEventListener('click', () => openPanel(i));
-});
-document.querySelector('.gallery').addEventListener('keydown', (event) => {
-  const way = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
-  if (!way) return;
-  event.preventDefault();
-  const to = (panels.findIndex((panel) => panel.classList.contains('on')) + way + panels.length) % panels.length;
-  openPanel(to);
-  panels[to].querySelector('h3 button').focus({ preventScroll: true });
-});
-
-/* Skills: tools near the pointer grow, and the line below says where each was used. */
-const shelf = document.querySelector('.shelf');
-const tools = all('button', shelf);
-const tip = document.querySelector('.tip');
-const resting = tip.innerHTML;
-const tell = (tool) => {
-  if (!tool) {
-    tip.innerHTML = resting;
-    return;
+/* ---------- LandChain: scrolling links the plots, one sale at a time ---------- */
+{
+  const canvas = $('.land canvas'), ctx = canvas.getContext('2d'), N = 23;
+  const rand = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+  const corner = (i, j) => [i - N / 2 + (rand(i * 57 + j) - .5) * .5, j - N / 2 + (rand(i * 91 + j * 3 + 7) - .5) * .5];
+  const plots = [];
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+    const c = [corner(i, j), corner(i + 1, j), corner(i + 1, j + 1), corner(i, j + 1)], mx = (c[0][0] + c[2][0]) / 2, my = (c[0][1] + c[2][1]) / 2;
+    if (Math.hypot(mx, my) < N / 2) plots.push({ c: c.map(([x, y]) => [mx + (x - mx) * .93, my + (y - my) * .93]), mx, my, tone: rand(i * 13 + j * 29), h: .1 + .5 * rand(i * 7 + j * 17) ** 3 });
   }
-  const name = document.createElement('b');
-  name.textContent = `${tool.dataset.name}:`;
-  tip.replaceChildren(name, ` used at ${tool.dataset.where}.`.replace('at my thesis', 'for my thesis').replace('at every', 'in every').replace('and my thesis', 'and for my thesis'));
-};
-for (const tool of tools) {
-  tool.addEventListener('pointerenter', () => tell(tool));
-  tool.addEventListener('focus', () => tell(tool));
-  tool.addEventListener('blur', () => tell(null));
-  tool.addEventListener('click', () => tell(tool));
-}
-shelf.addEventListener('pointerleave', () => {
-  tell(null);
-  for (const tool of tools) tool.style.removeProperty('--s');
-});
-if (!still && matchMedia('(pointer: fine)').matches) {
-  let centers = [];
-  shelf.addEventListener('pointerenter', () => {
-    centers = tools.map((tool) => tool.getBoundingClientRect()).map((box) => box.left + box.width / 2);
-  });
-  shelf.addEventListener('pointermove', (event) => {
-    tools.forEach((tool, i) => {
-      const near = Math.max(0, 1 - Math.abs(event.clientX - centers[i]) / 105);
-      tool.style.setProperty('--s', (1 + 0.5 * near * near * (3 - 2 * near)).toFixed(3));
+  const chain = Array.from({ length: 34 }, (_, k) => plots[Math.floor(rand(k * 9.7 + 3) * plots.length)]).filter(p => Math.hypot(p.mx, p.my) < N * .42);
+  let W, H, on = false, id = 0, p = 0;
+  const resize = () => { const d = Math.min(devicePixelRatio, 2); W = canvas.clientWidth; H = canvas.clientHeight; canvas.width = W * d; canvas.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); paint(0); };
+  function paint(now) {
+    const turn = now / 60000 + p * 1.5 + .5, close = 1.42 - .42 * smooth(clamp(p * 1.6)), cs = Math.cos(turn), sn = Math.sin(turn), S = Math.max(Math.min(W * .037, H * .062), H * .034) * close;
+    const spot = (x, y, z) => { const a = x * cs - y * sn, b = x * sn + y * cs, k = 26 / (26 - b * .7); return [W / 2 + a * S * k, H * .4 + b * S * k * .5 - z * S * k, k, b]; };
+    const sky = ctx.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, '#05080f'); sky.addColorStop(.5, '#081326'); sky.addColorStop(1, '#04060c');
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+    const step = p * 13.98, head = Math.floor(step), part = step - head, lit = new Map();
+    for (let k = Math.min(head + 1, 14); k >= 0; k--) lit.set(chain[head + 1 - k], k ? 1 - Math.max(0, k - 2 + part) / 15 : smooth(part));
+    // Far plots are drawn first
+    plots.map(p => ({ p, b: p.mx * sn + p.my * cs })).sort((x, y) => x.b - y.b).forEach(({ p, b }) => {
+      const glow = lit.get(p) || 0, z = p.h + glow * .35, up = p.c.map(([x, y]) => spot(x, y, z)), low = p.c.map(([x, y]) => spot(x, y, 0));
+      const fade = clamp((1.04 - Math.hypot(p.mx, p.my) / (N / 2)) * 3, .1, 1);
+      ctx.globalAlpha = fade;
+      ctx.fillStyle = `rgb(${8 + glow * 30},${22 + glow * 70},${48 + glow * 120})`;
+      for (let e = 0; e < 4; e++) { const f = (e + 1) % 4; ctx.beginPath(); ctx.moveTo(...up[e].slice(0, 2)); ctx.lineTo(...up[f].slice(0, 2)); ctx.lineTo(...low[f].slice(0, 2)); ctx.lineTo(...low[e].slice(0, 2)); ctx.fill(); }
+      ctx.beginPath(); up.forEach((q, i) => i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.closePath();
+      const v = p.tone;
+      ctx.fillStyle = `rgb(${18 + v * 22 + glow * 90},${48 + v * 42 + glow * 110},${78 + v * 46 + glow * 130})`; ctx.fill();
+      ctx.strokeStyle = glow ? `rgba(190,222,255,${.2 + glow * .8})` : 'rgba(125,183,255,.16)'; ctx.lineWidth = glow ? 1.6 : .8; ctx.stroke();
     });
+    ctx.lineCap = 'round';
+    for (let k = Math.min(head, 13); k >= 0; k--) {
+      const a = chain[head - k], b = chain[head - k + 1], end = k ? 1 : smooth(part), rise = 1.1 + Math.hypot(a.mx - b.mx, a.my - b.my) * .2, dots = 40;
+      const on = q => spot(a.mx + (b.mx - a.mx) * q, a.my + (b.my - a.my) * q, .5 + 4 * rise * q * (1 - q));
+      ctx.globalAlpha = clamp(1.05 - (k - 1 + part) / 15); ctx.strokeStyle = k ? '#7db7ff' : '#ffcf4a'; ctx.lineWidth = k ? 1.6 : 2.6;
+      ctx.beginPath();
+      for (let i = 0; i <= dots; i++) { const q = on(end * i / dots); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }
+      ctx.stroke();
+      if (!k) { const q = on(end); ctx.fillStyle = '#fff'; ctx.shadowColor = '#ffcf4a'; ctx.shadowBlur = 18; ctx.beginPath(); ctx.arc(q[0], q[1], 5, 0, 7); ctx.fill(); ctx.shadowBlur = 0; }
+    }
+    ctx.globalAlpha = 1;
+  }
+  const loop = now => { id = 0; if (!on) return; paint(now); id = requestAnimationFrame(loop); };
+  resize(); new ResizeObserver(resize).observe(canvas);
+  const names = $$('.land li'), lines = $$('.land .now p'), photo = $('.land figure');
+  scene('land', at => {
+    p = at;
+    const n = Math.min(names.length - 1, Math.floor(p * names.length));
+    pick(names, n); pick(lines, n);
+    photo.classList.toggle('is-on', n === names.length - 1);
+    if (!on || still) paint(0);
   });
+  if (!still) near(canvas, v => { on = v; if (on) id ||= requestAnimationFrame(loop); }, '0%');
 }
 
-/* The video loads YouTube only when played. */
-const video = document.querySelector('[data-video]');
-video.addEventListener('click', (event) => {
-  if (event.metaKey || event.ctrlKey || event.shiftKey) return;
-  event.preventDefault();
-  const frame = document.createElement('iframe');
-  frame.src = `https://www.youtube-nocookie.com/embed/${video.dataset.video}?autoplay=1`;
-  frame.title = 'How Bishal from Nepal found a remote developer job in the US, by Turing';
-  frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-  frame.allowFullscreen = true;
-  frame.referrerPolicy = 'strict-origin-when-cross-origin';
-  video.replaceWith(frame);
+/* ---------- Video: loads YouTube only when asked ---------- */
+$('.video a').addEventListener('click', e => {
+  if (e.metaKey || e.ctrlKey) return;
+  e.preventDefault();
+  const f = document.createElement('iframe');
+  f.src = `https://www.youtube-nocookie.com/embed/${e.currentTarget.dataset.video}?autoplay=1`;
+  f.title = 'How Bishal from Nepal found a remote developer job in the US';
+  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+  $('.video').replaceChildren(f); f.focus();
 });

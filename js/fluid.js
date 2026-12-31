@@ -91,8 +91,10 @@ export function startFluid(canvas, still) {
     gl.uniform1f(at.dark, dark);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
+  let seen = false;
+  let waiting = 0;
   const frame = (now) => {
-    requestAnimationFrame(frame);
+    waiting = seen ? requestAnimationFrame(frame) : 0;
     if (document.hidden || now - last < 30) return;
     const step = Math.min(now - last, 60) / 1000;
     last = now;
@@ -104,7 +106,13 @@ export function startFluid(canvas, still) {
 
   addEventListener('resize', () => { resize(); paint(); });
   resize();
-  if (!still) requestAnimationFrame(frame);
+  paint();
+  if (!still) {
+    new IntersectionObserver(([entry]) => {
+      seen = entry.isIntersecting;
+      if (seen && !waiting) waiting = requestAnimationFrame(frame);
+    }).observe(canvas);
+  }
 
   return (isDark, instant) => {
     darkTo = isDark ? 1 : 0;
